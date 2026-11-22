@@ -4,7 +4,9 @@ title: "AmanaMT: Translation Direction Predicts Automatic Metric Reliability"
 type: conference-paper
 authors:
   - family-names: Thompson
-    given-names: Isaac
+    given-names: Isaac M.
+  - family-names: Ringger
+    given-names: Eric K.
 repository-code: "https://github.com/byu-matrix-lab/amana-mt"
-url: "https://www2.statmt.org/wmt26/pdf/2026.wmt-1.42.pdf"
+url: "https://aclanthology.org/2026.wmt-main.42/"
 license: MIT

@@ -33,8 +33,8 @@ core.*
 # Local archives and correspondence
 *.zip
 archive/
-notes/advisor_emails.md
-notes/wmt_review.md
+notes/
+TIMELOG.md
 
 # LaTeX report (compiled on Overleaf)
 latex/

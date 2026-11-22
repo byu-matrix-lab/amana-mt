@@ -1,36 +1,41 @@
 # AmanaMT
 
-Research code for **AmanaMT: Translation Direction, Label Quality, and Automatic
-Metric Reliability**, the corrected version of the WMT 2026 paper "AmanaMT:
-Translation Direction Predicts Automatic Metric Reliability" (2026.wmt-main.42).
+Research code and correction materials for a multilingual machine-translation
+metric meta-evaluation.
 
-AmanaMT is a multilingual machine-translation metric meta-evaluation spanning
-**725,566 segments, 33 languages, three annotation tiers, and 9 automatic
-metrics**. It combines professional MQM annotations, crowd-sourced Direct
-Assessment, and a clearly separated exploratory synthetic-MQM tier. The
-corrected version is in `arxiv_submission/`. Its version note lists what changed;
-[REPRODUCE.md](REPRODUCE.md) explains how to regenerate every number.
+The [published WMT 2026 paper](https://aclanthology.org/2026.wmt-main.42/),
+**AmanaMT: Translation Direction Predicts Automatic Metric Reliability**,
+reported results over 730,748 segments and 10 metrics. A full audit subsequently
+identified errors in MQM assembly, MetricX-24 formatting, statistical formulas,
+and metric inclusion. The corrected manuscript, **AmanaMT: Translation
+Direction, Label Quality, and Automatic Metric Reliability**, is in
+[`arxiv_submission/`](arxiv_submission/) and is not yet the version hosted by
+ACL Anthology.
 
-[Read the WMT paper](https://www2.statmt.org/wmt26/pdf/2026.wmt-1.42.pdf)
+The corrected analysis spans **725,566 segments, 33 languages, three annotation
+tiers, and 8 automatic metrics**. Its generated macros are the source of these
+counts, and its version note enumerates every corrected and withdrawn claim.
+[REPRODUCE.md](REPRODUCE.md) explains how to regenerate the analysis.
 
-## Main findings
+## Corrected findings
 
-- Translation direction explains substantially more between-language variance
-  in COMET reliability than morphological type (`eta²_direction = 0.309`
-  versus `eta²_morphology = 0.073`). The six joint direction-by-morphology
-  cells explain `eta²_cell = 0.618`.
-- Ukrainian's near-zero COMET correlation is explained by a non-news domain
-  label, rather than by Ukrainian itself.
-- Russian's weak pooled result separates into stronger per-year signals, an
-  example of Simpson's paradox caused by combining heterogeneous WMT system
-  generations.
-- MetricX-24, xCOMET, and COMET outperform surface-overlap baselines across
-  resource tiers; their advantage is largest in morphologically complex and
-  non-news settings.
+- The published headline claim that translation direction itself predicts
+  metric reliability is withdrawn. The direction effect visible under WMT
+  Direct Assessment does not replicate consistently under expert MQM labels on
+  the same segments; label protocol and quality explain much of the apparent
+  effect.
+- Correcting MQM assembly changes the published Russian, Hebrew, Spanish,
+  Ukrainian, and resource-tier interpretations. These were not reliable
+  findings about the languages themselves.
+- Neural metrics still outperform surface-overlap metrics in every annotation
+  tier and direction. MetricX-24 has the highest mean correlation in every tier,
+  although its training-data overlap with the test sets is an important caveat.
+- Pooling WMT years can conceal year-level variation even when the aggregate
+  correlation appears stable.
 
-These are empirical findings for the benchmark's observed language-direction
-cells, not universal claims. In particular, one direction-by-morphology cell is
-empty and seven Tier-2 languages do not have human MT annotations.
+The direction, morphology, and metric-selection analyses still rely heavily on
+crowd DA labels. The expert-MQM control covers fewer pairs, and the synthetic
+Tier-2 labels remain exploratory and unvalidated against human judgment.
 
 ## Evaluation design
 

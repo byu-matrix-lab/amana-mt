@@ -56,7 +56,9 @@ The MQM control (`sec:mqm_control`) reads the official mt-metrics-eval files dir
 - reportkit (https://github.com/byu-matrix-lab/reportkit), cloned two directories up:
   - `env PYTHONPATH=../../reportkit/src python3 -m reportkit claims` checks that each data-dependent sentence matches its predicate, and that retracted wording is absent (`tools/reportkit_claims.py`).
   - `env PYTHONPATH=../../reportkit/src python3 -m reportkit lint` checks that no number is typed by hand.
-- `scripts/find_hardcoded_values.py`: a second hardcoded-number scan. Reviewed exceptions are in `notes/v2_scan_exceptions.md`.
+- `scripts/find_hardcoded_values.py`: a second hardcoded-number scan. Review its
+  candidate list against model/dataset names, years, design constants, cited
+  external facts, and generated macros before releasing a paper build.
 
 ## 5. Where each result comes from
 
@@ -68,4 +70,5 @@ The MQM control (`sec:mqm_control`) reads the official mt-metrics-eval files dir
 | Tables 1-4, 8-9 | `generate_paper_stats.py` (macros); bold markers checked by `assert_paper_invariants.py` | |
 | Language table | `scripts/generate_language_table.py` | `arxiv_submission/language_table_generated.tex` |
 
-Corrections relative to the published version are listed in the paper's version note and in `notes/research_log.md` (entries from 2026-11-05).
+Corrections relative to the published version are listed in the corrected
+paper's version note in `arxiv_submission/main.tex`.
