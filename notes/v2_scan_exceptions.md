@@ -1,6 +1,6 @@
 # Reviewed exceptions: strict hardcoded-number scan of arxiv_submission/main.tex (2026-11-10)
 
-Scanner: ~/projects/amanamt-followup/code_check/ssot/strict_scan.py. Every flagged
+Scanner: ~/projects/amana-mt/amana-mt-plusplus/code_check/ssot/strict_scan.py. Every flagged
 numeric or count token that is not a macro was reviewed. None is a data-derived result.
 
 | Kind | Examples | Why it is allowed |

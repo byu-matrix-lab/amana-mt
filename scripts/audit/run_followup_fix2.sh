@@ -5,7 +5,7 @@
 #SBATCH --mem=32G
 #SBATCH --cpus-per-task=4
 #SBATCH --output=logs/followup_fix2_%j.out
-cd /home/it238/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark
+cd /home/it238/projects/amana-mt/amana-mt
 export HF_HUB_OFFLINE=1
 python3 scripts/audit/diagnostic_validation.py
 python3 scripts/audit/followup_analyses.py ~/nobackup/archive/mtme/mt-metrics-eval-v2 > logs/followup_final.out 2>&1
