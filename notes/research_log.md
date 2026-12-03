@@ -1695,7 +1695,7 @@ Scripts in scripts/audit/: mtme_io.py (shared loader; the mqm_control refactor r
 => The follow-up looks viable as a separate paper: validated cheap diagnostic + ranking-flip consequence + bootstrapped sign-flipping direction gap.
 
 ## 2026-10-07 — Follow-up deferred; plan written
-Isaac won't make the Oct 12 deadline with the follow-up. Plan and directions written to /home/it238/projects/amanamt-followup/PLAN.md. Since the follow-up won't exist when v2 posts, v2 summarizes the MQM control itself (one paragraph) instead of citing it.
+Isaac won't make the Oct 12 deadline with the follow-up. Plan and directions written to /home/it238/projects/amana-mt/amana-mt-plus-plus/PLAN.md. Since the follow-up won't exist when v2 posts, v2 summarizes the MQM control itself (one paragraph) instead of citing it.
 
 ## 2026-10-07 — arXiv v1 package frozen
 archive/arxiv_v1/ holds arxiv_submission.zip, the published PDF, a fresh build from the zip, SHA256SUMS and README (made read-only). The build matches the proceedings PDF: 18 pages, identical text and digits apart from the publisher's header and page numbers. Upload it once the Anthology page is live.
@@ -1741,7 +1741,7 @@ results/scores_en_zh.csv (109,681 rows), results/en_zh_correlations.csv. Source-
 - Not yet in paper_stats.json. Adding the cell changes the eta^2 ANOVA inputs. If it goes into the corrected version, recompute through generate_paper_stats.py, not by hand.
 
 ## 2026-10-31 — Handoff written
-Full state, decisions, paper edit list and open items: /home/it238/projects/amanamt-followup/HANDOFF.md. Corrected PLAN.md: WMT24 MQM+ESA overlap is en-es only, not en-de.
+Full state, decisions, paper edit list and open items: /home/it238/projects/amana-mt/amana-mt-plus-plus/HANDOFF.md. Corrected PLAN.md: WMT24 MQM+ESA overlap is en-es only, not en-de.
 
 ## 2026-11-05 — MetricX-24 EOS/padding bug (reported from the RL project; confirmed in code)
 src/mqmbench/metrics/metricx.py:99-104 pads the batch (padding=True), THEN drops the last column ([:, :-1]). Official MetricX removes EOS per example BEFORE padding. Only the longest item per batch is correct (batch_size 32), so the rest keep </s> and lose a pad. Two-item test from the other project: 2.14 vs 0.85 raw. Scores depend on batch composition.
@@ -1762,8 +1762,8 @@ Fix: tokenize unpadded, strip EOS per example, then pad (reference: ~/projects/r
 
 ## 2026-11-07 — MetricX rescore resubmitted; parallel code checks launched
 - Job 15065631 FAILED in 7s: pytest not installed in .venv, so nothing was rescored. Installed pytest; run_metricx_fix.sh now aborts if the regression test is skipped (fixture skips when the checkpoint is missing). Resubmitted as job 15131809.
-- Four read-only code checks running in parallel; reports land in ~/projects/amanamt-followup/code_check/{wrappers,data,stats,ssot}/REPORT.md: (1) wrapper scores vs official mt-metrics-eval scores (COMET first); (2) data loading/filter/join/alignment; (3) independent recompute of headline stats + sign conventions; (4) SSOT/hardcoded-number/table-row provenance + citations + MetricX-dependent macro list.
-- ssot check done (~/projects/amanamt-followup/code_check/ssot/REPORT.md). Pipeline/macros sound, but: eta^2_cell .618 is 1-dir-morph residual (generate_paper_stats.py:194); true between-cell eta^2 = .405 over 5 cells (verified independently). 13 hand-typed claims wrong/untraceable (domain/year composition L213/215/257, de-cs included L414, "5-15 MQM pairs", "22 additional pairs", kk pooled used as X->en max L357, best-metric candidate set 3 vs 7 vs 9 undisclosed, Kocmi quote misapplied). Repo scanner has major blind spots (skips \citet lines).
+- Four read-only code checks running in parallel; reports land in ~/projects/amana-mt/amana-mt-plus-plus/code_check/{wrappers,data,stats,ssot}/REPORT.md: (1) wrapper scores vs official mt-metrics-eval scores (COMET first); (2) data loading/filter/join/alignment; (3) independent recompute of headline stats + sign conventions; (4) SSOT/hardcoded-number/table-row provenance + citations + MetricX-dependent macro list.
+- ssot check done (~/projects/amana-mt/amana-mt-plus-plus/code_check/ssot/REPORT.md). Pipeline/macros sound, but: eta^2_cell .618 is 1-dir-morph residual (generate_paper_stats.py:194); true between-cell eta^2 = .405 over 5 cells (verified independently). 13 hand-typed claims wrong/untraceable (domain/year composition L213/215/257, de-cs included L414, "5-15 MQM pairs", "22 additional pairs", kk pooled used as X->en max L357, best-metric candidate set 3 vs 7 vs 9 undisclosed, Kocmi quote misapplied). Repo scanner has major blind spots (skips \citet lines).
 - stats check done (code_check/stats/REPORT.md). Arithmetic reproduces everywhere; row alignment correct. CONFIRMED by me: B1 en-ru WMT21 MQM is 100=perfect scale, WMT22 penalty scale, pooled + min-max => Russian "Simpson's paradox" is a label-scale artifact (pooled .157 -> .462 per-year z), and Medium>High reverses after B1+B2. B3 en-es ref offset in wmt_mqm.py maps seg g -> line g+1 (should be g-1): running job 15131809's es MetricX will be wrong (stored es scores used correct refs). Agent-reported, not yet re-verified by me: B2 he/es span rows split by <v> markers (es metrics inflated ~.1).
 - data check done (code_check/data/REPORT.md). CONFIRMED by me: he/es span TSV target has <v>...</v> error markup and load_wmt_mqm_spans never strips it -> metrics scored text that marks where the human found errors (label leak). Agent: he COMET~human .713 published vs .518 with official COMET; es .586 -> .455; plus row splitting (one row per error) and QUOTE parsing drops 9.7% of he units. With all fixes he .482, es COMET .329. The Hebrew "COMET >> CK23" claim and High-tier means are now in doubt. Stats vs data agents DISAGREE on Medium vs High after fixes; resolve by recompute. Also: TED already in HF MQM 2021 (HANDOFF wrong); static direction labels mislabel 50% of DA rows in direction_analysis.csv/Ridge (Table 2/3 + eta unaffected).
 
@@ -1845,7 +1845,7 @@ Not fixed (deferred, disclose): static direction labels in direction_analysis.cs
 ## 2026-11-11: recompute findings fixed; v2 text approved
 - Isaac approved the v2 text as diffed, with two changes: never write "CK23" (now "CometKiwi-23" everywhere, figures included; reportkit bans it), and Eric Ringger as second author (acks sentence thanking him removed). v2 goes to the ACL Anthology as a revision, not arXiv.
 - Approved text backed up: results/backup_pre_v2fixes_2026-11-10/main.tex.approved_2026-11-11.
-- Independent recompute (fresh agent; scripts in ~/projects/amanamt-followup/code_check/recompute_v2/): 74/75 checks within .005 and no headline flips. Its findings and what was done about each:
+- Independent recompute (fresh agent; scripts in ~/projects/amana-mt/amana-mt-plus-plus/code_check/recompute_v2/): 74/75 checks within .005 and no headline flips. Its findings and what was done about each:
   1. TotalSegments was typed (730,748, counting the old span block). Now computed from correlations.csv = 725,566, and asserted equal to the scores_comet.csv row count.
   2. The he/es span labels used critical=25 and punctuation=1. converter.wmt_mqm_weight now applies the official weights (non-translation 25, critical/major 5, minor punctuation 0.1, minor 1), via scheme="wmt" for the span files only; Tier 2 is unchanged. test_agrees_with_official_mqm now requires exact segment-score agreement (>99.9%): it passes for he and es.
   3. The version note wrongly said the published en-es references were offset. The offset came from commit 7a65176, after publication. Removed from the abstract, version note and Hebrew paragraph.
@@ -1853,7 +1853,7 @@ Not fixed (deferred, disclose): static direction labels in direction_analysis.cs
   5. Human-reference systems in the WMT20-22 control sets: dropping them moves the WMT20 MQM gap -.102 -> -.058, signs unchanged (recompute). Disclosed qualitatively in sec:mqm_control.
   6. High > Medium is thin under per-language averaging (about .005). Hedged in the text.
 - Regen job 15262250 (scripts/slurm/run_regen_wmt_weights.sh; snapshot results/backup_pre_wmtweights_2026-11-11/).
-- ~/projects/amanamt-followup/PLAN.md: new section "Attempted in v1, dropped or weakened in v2", covering the claims dropped, the methods removed or restricted, and the label-assembly bug list.
+- ~/projects/amana-mt/amana-mt-plus-plus/PLAN.md: new section "Attempted in v1, dropped or weakened in v2", covering the claims dropped, the methods removed or restricted, and the label-assembly bug list.
 - reportkit (reportkit.toml, tools/reportkit_claims.py): claims 28/28, lint 0. All claims fire on the published text (falsify check). The PDF half is skipped because the cluster has no pdftotext.
 - 2026-11-11 (later): AM_regen 15262250 COMPLETED (2h20m, all invariants pass).
   - 51 macros changed, all from the he/es reweighting. The largest is LangBERTScoreHE .335 -> .329 (-.0057, accepted by Isaac); the rest are <= .004. TotalSegments = 725,566.
@@ -1898,3 +1898,29 @@ Not fixed (deferred, disclose): static direction labels in direction_analysis.cs
   - Original stays available; revisions are watermarked.
   - The GitHub issue template was not readable (login wall).
 - 2026-11-17: Added one Related Work sentence citing the published Mapudungun paper (2026.americasnlp-6.16, official Anthology bib), agreed with the Mapudungun session and approved by Isaac. The cite is only for: COMET unvalidated for Mapudungun, and chrF++ used as primary. No reverse citation.
+
+## 2026-11-18 to 2026-11-25
+
+- v2 author names are now "Isaac M. Thompson" and "Eric K. Ringger", in the author block, the acknowledgments, and the Mapudungun citation (bbe3e44). main.pdf and diff.pdf were rebuilt, and the diff shows both changes.
+- Added `scripts/export_mirror_eval_reliability.py` (d9062fe). It writes `results/mirror_eval_reliability.json`: per-language Spearman rho, CI, pairwise accuracy, label type, language pairs (read from the segment IDs in scores_comet.csv), and an evidence level. The levels are direct en->X for de/ru/es (MQM) and cs/tr/ha (DA); indirect for zh/he/km/ps; none for uk and for the synthetic sw/ht/lo.
+- Both branches were fast-forwarded and pushed to byu-matrix-lab/amana-mt (`main` = `publishability-upgrades` = d9062fe). CI passes.
+- The JSON ships in the MIRROR-Eval PR #16 update (DRAGNLabs). It replaces a fabricated tier table that cited "Turley, BYU 2026", a citation that doesn't exist.
+- The AmanaMT++ thesis proposal is in ~/projects/amana-mt/amana-mt-plus-plus/proposal (see that HANDOFF).
+
+## 2026-11-25 (AmanaMT++ proposal: data scope and analysis rules)
+
+- Isaac approved Codex's "other considerations"; Claude verified Codex's data claims against the releases before adding anything.
+- Added to the proposal's data: WMT23 ESA en-de (ESA authors' release, two ESA rounds on MQM-labelled outputs), WMT24 raw ESA spans (same 9 pairs as mtme; en-es is still the only WMT24 ESA+MQM pair), WMT25 ESA (14 pairs, all double-annotated) + WMT25 MQM (ja-zh, en-ko; no matched ESA) + WMT25 metrics, and CD-ESA as an optional domain check.
+- WMT25 = secondary out-of-time test, opened after the WMT24 final test. New §6.1 analysis rules (primary outcomes, cell eligibility, weighting, tau_b + rank equivalence clusters, unknown-training policy), experiment matrix, data audit/governance paragraph (WMT26 synthetic references are built from cESA, so excluded from reference-based scoring on WMT26).
+- The local mtme tgz already contained wmt25 (byte-identical to the data.statmt.org package); only the extraction had skipped it.
+- Counts: new scripts/data_counts_extra.py -> proposal_stats.json. Proposal is now 10 pp, 0 warnings.
+- Later 2026-11-25: voice/consistency pass (stale "current practice" wording fixed), roles table folded into prose, WMT25 τ*/B* infeasible (no public per-rater MQM), scripts/cell_coverage.py (coverage only), notes/frozen_rules_DRAFT.md (δ .10 suggested; cell minimums), and notes/email_drafts_2026-11-25.md. Nothing sent; nothing frozen.
+- Evening 2026-11-25: subtitle (b) approved; amanamt-followup is now private git repo imthomp/amanamt-followup; reportkit gates configured and passing (prose/lint/pdf 0 gates).
+
+## 2026-12-02 to 2026-12-03 (AmanaMT++ benchmark build; details in amana-mt-plus-plus HANDOFF.md and notes/v2_suggestions_2026-12-02.md)
+- Code review found three silent bugs, none in a reported number: TerrorCat flipped by a case-insensitive `^TER` regex; rr_reliability dropped online/rbmt systems (name join differed from the check script); a bare "rank" path exclusion dropped real WMT10/11 metrics. Rules moved into importable modules (`_early.py`, `_metricfmt.py`) with pytest regressions; `audit_bench.py` checks the built tables after every rebuild (passes).
+- Privacy: all annotator IDs are salted hashes (WMT10 releases real MTurk worker IDs; some WMT17 WorkerIds are names/e-mails).
+- WMT16-18 DA item IDs verified at offset 0 by four independent methods (`verify_da_offsets.py`).
+- RR split-half (WMT09-16 incl. WMT10) and DA split-half (WMT16-18) with researcher-vs-crowd agreement: crowd and researcher rank metrics about as consistently as each pool agrees with itself in WMT10/13/17/18; DA fluency is less stable than adequacy; small researcher cells (5-7 raters) are least stable. Development diagnostics only.
+- Metric plan approved by Isaac (amana-mt-plus-plus notes/metric_plan.md): Layer A = every year's submitted metrics; Layer B = 31-metric fixed set (v2's neural core + QE modes, size series, BLEURT-20, COMET-20, UniTE, MetricX-23, Gemma 4 31B/12B and Qwen3.6-35B-A3B judges on the WMT26 GEMBA-ESA protocol, greedy). Fixes v1/v2 errors: mtme reproduction gate before any run (would have caught the MetricX EOS bug), real multilingual BLEURT-20, judge exclusion rule fixed in advance. Checkpoints downloaded with revisions in results/model_manifest.json.
+- Housekeeping: /tmp work files rescued from login01/02 to ~/nobackup/archive/tmp_rescue/ (login03/04 refuse ssh; v2 scores tarball lost from /tmp). Never use /tmp (memory). Repo renamed to amana-mt-plus-plus (GitHub imthomp/amana-mt-plus-plus, private).
