@@ -1,0 +1,21 @@
+# repokit exceptions (2026-12-04). This repo reproduces a published paper; its code layout is frozen.
+
+[[exception]]
+check = "layout.handoff"
+reason = "AmanaMT state is kept in one place, ../amana-mt-plus-plus/notes/HANDOFF.md (pointer in AGENTS.md)"
+
+[[exception]]
+check = "pytest.pythonpath"
+reason = "frozen reproduction code; scripts insert src/ on sys.path themselves"
+
+[[exception]]
+check = "ruff.config"
+reason = "frozen reproduction code; reformatting would churn the published version's diff"
+
+[[exception]]
+check = "ci.ruff"
+reason = "no ruff config (see ruff.config); CI runs pytest only"
+
+[[exception]]
+check = "tests.count"
+reason = "frozen reproduction code; regression tests are added for each bug fixed, not backfilled"

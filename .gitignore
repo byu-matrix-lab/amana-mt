@@ -59,3 +59,6 @@ logs/
 /results_metricx_fix/
 arxiv_submission/diff_vs_published/
 *.blg
+
+# LaTeX build logs (scripts/build_paper.sh)
+latex/build_logs/

@@ -55,7 +55,9 @@ def main():
     print(merged[["xc_correct", "xc_empty", "xcomet"]].describe(), flush=True)
     print("corr checkpoint vs correct-ref:", np.corrcoef(merged["xcomet"], merged["xc_correct"])[0, 1], flush=True)
     print("corr checkpoint vs empty-ref:  ", np.corrcoef(merged["xcomet"], merged["xc_empty"])[0, 1], flush=True)
-    merged.to_csv("/tmp/xcomet_he_full_check.csv", index=False)
+    out = Path(__file__).resolve().parent.parent / "results" / "diagnostics" / "xcomet_he_full_check.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)  # results/ is gitignored; /tmp is node-local
+    merged.to_csv(out, index=False)
 
 
 if __name__ == "__main__":

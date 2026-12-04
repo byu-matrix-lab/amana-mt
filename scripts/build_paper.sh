@@ -72,18 +72,20 @@ if ! command -v pdflatex >/dev/null 2>&1 && [ -x /apps/texlive/2026/bin/x86_64-l
     export PATH="/apps/texlive/2026/bin/x86_64-linux:$PATH"
 fi
 cd latex
-pdflatex -interaction=nonstopmode main.tex > /tmp/build_paper_pass1.log 2>&1 || {
-    echo "pdflatex pass 1 FAILED -- see /tmp/build_paper_pass1.log"; tail -40 /tmp/build_paper_pass1.log; exit 1;
+LOGDIR=build_logs  # latex/build_logs/ (gitignored); /tmp is node-local
+mkdir -p "$LOGDIR"
+pdflatex -interaction=nonstopmode main.tex > $LOGDIR/build_paper_pass1.log 2>&1 || {
+    echo "pdflatex pass 1 FAILED -- see $LOGDIR/build_paper_pass1.log"; tail -40 $LOGDIR/build_paper_pass1.log; exit 1;
 }
-pdflatex -interaction=nonstopmode main.tex > /tmp/build_paper_pass2.log 2>&1 || {
-    echo "pdflatex pass 2 FAILED -- see /tmp/build_paper_pass2.log"; tail -40 /tmp/build_paper_pass2.log; exit 1;
+pdflatex -interaction=nonstopmode main.tex > $LOGDIR/build_paper_pass2.log 2>&1 || {
+    echo "pdflatex pass 2 FAILED -- see $LOGDIR/build_paper_pass2.log"; tail -40 $LOGDIR/build_paper_pass2.log; exit 1;
 }
 
-if grep -qi "undefined\|! LaTeX Error\|Emergency stop\|Fatal error" /tmp/build_paper_pass2.log; then
-    echo "pdflatex reported an error on the second pass -- see /tmp/build_paper_pass2.log"
-    grep -i "undefined\|! LaTeX Error\|Emergency stop\|Fatal error" /tmp/build_paper_pass2.log
+if grep -qi "undefined\|! LaTeX Error\|Emergency stop\|Fatal error" $LOGDIR/build_paper_pass2.log; then
+    echo "pdflatex reported an error on the second pass -- see $LOGDIR/build_paper_pass2.log"
+    grep -i "undefined\|! LaTeX Error\|Emergency stop\|Fatal error" $LOGDIR/build_paper_pass2.log
     exit 1
 fi
 
 echo "=== Build complete: latex/main.pdf ==="
-grep -i "Output written" /tmp/build_paper_pass2.log
+grep -i "Output written" $LOGDIR/build_paper_pass2.log
