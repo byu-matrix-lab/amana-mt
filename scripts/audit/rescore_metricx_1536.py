@@ -34,7 +34,13 @@ def main(scratch: Path):
     scores = pd.read_csv(ROOT / "results" / "scores_metricx.csv")
     assert len(inp) == len(flags) == len(scores)
     idx = flags.index[flags.n_tok > 1024]
-    assert (scores.segment_id.iloc[idx].to_numpy() == flags.segment_id.iloc[idx].to_numpy()).all()
+    # Same row order; the pipeline dump appends a per-row "_<n>" to DA ids that scores_metricx.csv stores
+    # at dataset level (tr-en_2017_news_310 vs tr-en_2017_news); MQM ids already end in _<n> in both.
+    a, b = scores.segment_id.to_numpy(), flags.segment_id.to_numpy()
+    base = flags.segment_id.str.replace(r"_\d+$", "", regex=True).to_numpy()
+    assert ((a == b) | (a == base)).all(), "row order differs from the audit dump"
+    assert (scores.lang.to_numpy() == flags.lang.to_numpy()).all()
+    assert (scores.annotation_tier.to_numpy() == flags.annotation_tier.to_numpy()).all()
     s, h, r = zip(*(split_input(x) for x in inp.input.iloc[idx]), strict=True)
     s, h, r = list(s), list(h), list(r)
     at1024 = metricx.score(s, h, r, model_name=MODEL, batch_size=1, max_length=1024)
