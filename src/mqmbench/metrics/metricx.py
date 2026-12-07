@@ -59,7 +59,7 @@ def score(
     references: list[str],
     model_name: str = "google/metricx-24-hybrid-large-v2p6-bfloat16",
     batch_size: int = 32,
-    max_length: int = 1024,
+    max_length: int = 1536,   # official MetricX-24 limit (was 1024, MetricX-23's; 9 DA rows rescored 2026-12-05)
     device: Optional[str] = None,
 ) -> list[float]:
     """Compute MetricX-24 scores.
@@ -70,7 +70,7 @@ def score(
         references: Human reference translations.
         model_name: HuggingFace model ID.
         batch_size: Tokenization + inference batch size.
-        max_length: Max input token length (MetricX uses 1024).
+        max_length: Max input token length (MetricX-24 uses 1536; MetricX-23 used 1024).
         device: 'cuda', 'cpu', or None (auto-detect).
 
     Returns:
