@@ -13,8 +13,8 @@ build/
 *.egg
 
 # Virtual environments
-.venv/
-venv/
+.venv
+venv
 env/
 
 # Jupyter
