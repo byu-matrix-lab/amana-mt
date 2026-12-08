@@ -27,7 +27,7 @@ tr,x_to_en,agglutinative,comet,0.5271455831242093,30186
 tr,x_to_en,agglutinative,cometkiwi,0.5185105671426787,30186
 tr,x_to_en,agglutinative,cometkiwi23,0.5879520953907036,30186
 tr,x_to_en,agglutinative,xcomet,0.4814180485898882,30186
-tr,x_to_en,agglutinative,metricx,0.5714334308935128,30186
+tr,x_to_en,agglutinative,metricx,0.5714350562446792,30186
 tr,x_to_en,agglutinative,bleu,0.32338456647385944,30186
 tr,x_to_en,agglutinative,chrf,0.3719177452652987,30186
 tr,x_to_en,agglutinative,bertscore,0.4475766872630035,30186
@@ -107,7 +107,7 @@ kk,x_to_en,agglutinative,comet,0.5190578956780173,6789
 kk,x_to_en,agglutinative,cometkiwi,0.4854651948370974,6789
 kk,x_to_en,agglutinative,cometkiwi23,0.5436084958112737,6789
 kk,x_to_en,agglutinative,xcomet,0.48035528879896106,6789
-kk,x_to_en,agglutinative,metricx,0.5446566969665587,6789
+kk,x_to_en,agglutinative,metricx,0.5446621358803598,6789
 kk,x_to_en,agglutinative,bleu,0.372703152633105,6789
 kk,x_to_en,agglutinative,chrf,0.4134829118464581,6789
 kk,x_to_en,agglutinative,bertscore,0.45640927878189563,6789
@@ -139,7 +139,7 @@ ha,x_to_en,fusional,comet,0.04534878126761216,13171
 ha,x_to_en,fusional,cometkiwi,0.035996390740421914,13171
 ha,x_to_en,fusional,cometkiwi23,0.03623872339128099,13171
 ha,x_to_en,fusional,xcomet,0.03833825501439627,13171
-ha,x_to_en,fusional,metricx,0.03871359585804808,13171
+ha,x_to_en,fusional,metricx,0.038747483409093994,13171
 ha,x_to_en,fusional,bleu,0.04794689352185948,13171
 ha,x_to_en,fusional,chrf,0.04963339497431732,13171
 ha,x_to_en,fusional,bertscore,0.05179995413409517,13171

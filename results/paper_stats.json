@@ -321,7 +321,7 @@
     "fmt": "0.391",
     "note": "Mean rho: metricx x x_to_en, n=17",
     "source": "recompute:direction_metric",
-    "value": 0.39084000226574883
+    "value": 0.39084241119610263
   },
   "DirMetricxCOMETEntoX": {
     "fmt": "0.609",
@@ -1767,13 +1767,13 @@
     "fmt": ".250",
     "note": "ha metricx rho (direction=mixed, tier=low)",
     "source": "direction_analysis.csv",
-    "value": 0.2501871125338167
+    "value": 0.2502072295528748
   },
   "LangMetricXHATbl": {
     "fmt": "0.250",
     "note": "ha metricx rho (Table 7 cell)",
     "source": "direction_analysis.csv",
-    "value": 0.2501871125338167
+    "value": 0.2502072295528748
   },
   "LangMetricXHE": {
     "fmt": ".504",
@@ -1851,13 +1851,13 @@
     "fmt": ".682",
     "note": "kk metricx rho (direction=mixed, tier=medium)",
     "source": "direction_analysis.csv",
-    "value": 0.6815713506894732
+    "value": 0.681573788341617
   },
   "LangMetricXKKTbl": {
     "fmt": "0.682",
     "note": "kk metricx rho (Table 7 cell)",
     "source": "direction_analysis.csv",
-    "value": 0.6815713506894732
+    "value": 0.681573788341617
   },
   "LangMetricXKM": {
     "fmt": ".525",
@@ -1995,13 +1995,13 @@
     "fmt": ".613",
     "note": "tr metricx rho (direction=mixed, tier=medium)",
     "source": "direction_analysis.csv",
-    "value": 0.6130589872778422
+    "value": 0.613060541532681
   },
   "LangMetricXTRTbl": {
     "fmt": "0.613",
     "note": "tr metricx rho (Table 7 cell)",
     "source": "direction_analysis.csv",
-    "value": 0.6130589872778422
+    "value": 0.613060541532681
   },
   "LangMetricXUK": {
     "fmt": ".006",
@@ -2463,7 +2463,7 @@
     "fmt": "-0.289",
     "note": "LMM fixed effect: X->en vs en->X (reference), controlling for morphology, language random intercept",
     "source": "recompute:mixed_effects",
-    "value": -0.2885806557609124
+    "value": -0.28858065576091235
   },
   "MixedModelDirXtoEnP": {
     "fmt": "2.8\\times10^{-18}",
@@ -2475,19 +2475,19 @@
     "fmt": "0.71",
     "note": "Intraclass correlation: fraction of variance from the language random intercept",
     "source": "recompute:mixed_effects",
-    "value": 0.7069753107255244
+    "value": 0.7069753107255246
   },
   "MixedModelMorphFusionalCoef": {
     "fmt": "-0.150",
     "note": "LMM fixed effect: fusional vs agglutinative (reference), controlling for direction, language random intercept",
     "source": "recompute:mixed_effects",
-    "value": -0.14958217976678018
+    "value": -0.14958217976678026
   },
   "MixedModelMorphFusionalP": {
     "fmt": "0.037",
     "note": "LMM p-value for fusional morphology effect",
     "source": "recompute:mixed_effects",
-    "value": 0.037195486784625836
+    "value": 0.03719548678462566
   },
   "MixedModelNLangs": {
     "fmt": "26",
@@ -3279,7 +3279,7 @@
     "fmt": "0.039",
     "note": "ha x_to_en metricx",
     "source": "recompute:table6",
-    "value": 0.038713595858048
+    "value": 0.0387474834090939
   },
   "SepMXISEX": {
     "fmt": "0.773",
@@ -3315,7 +3315,7 @@
     "fmt": "0.545",
     "note": "kk x_to_en metricx",
     "source": "recompute:table6",
-    "value": 0.5446566969665587
+    "value": 0.5446621358803598
   },
   "SepMXLTEX": {
     "fmt": "0.803",
@@ -3375,7 +3375,7 @@
     "fmt": "0.571",
     "note": "tr x_to_en metricx",
     "source": "recompute:table6",
-    "value": 0.5714334308935128
+    "value": 0.5714350562446792
   },
   "SepNCSEX": {
     "fmt": "70{,}943",
@@ -3747,25 +3747,25 @@
     "fmt": ".365",
     "note": "ensemble mean Spearman rho, low tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.365442953697597
+    "value": 0.3654433196210873
   },
   "TierEnsembleLowSPA": {
     "fmt": ".625",
     "note": "ensemble mean SPA, low tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.6252987084636051
+    "value": 0.6252987501539037
   },
   "TierEnsembleMedRho": {
     "fmt": ".444",
     "note": "ensemble mean Spearman rho, medium tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.4439557847007545
+    "value": 0.44395584251804365
   },
   "TierEnsembleMedSPA": {
     "fmt": ".708",
     "note": "ensemble mean SPA, medium tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.7075081961585845
+    "value": 0.7075082074466867
   },
   "TierKiwiXXIIHighRho": {
     "fmt": ".409",
@@ -3855,25 +3855,25 @@
     "fmt": ".390",
     "note": "metricx mean Spearman rho, low tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.3903796268472593
+    "value": 0.3903863325202786
   },
   "TierMetricXLowSPA": {
     "fmt": ".635",
     "note": "metricx mean SPA, low tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.6352692065290976
+    "value": 0.635270061180218
   },
   "TierMetricXMedRho": {
     "fmt": ".458",
     "note": "metricx mean Spearman rho, medium tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.457683732187391
+    "value": 0.45768384307369603
   },
   "TierMetricXMedSPA": {
     "fmt": ".712",
     "note": "metricx mean SPA, medium tier (averaged across annotation tiers)",
     "source": "tier_summary.csv",
-    "value": 0.7124571290414191
+    "value": 0.7124571841794572
   },
   "TierOneBLowExHaMean": {
     "fmt": "0.389",
@@ -3885,13 +3885,13 @@
     "fmt": "0.315",
     "note": "Tier 1b (DA-only) low-resource mean rho across all metrics, uk excluded",
     "source": "recompute:tier1b_check",
-    "value": 0.31542350709346423
+    "value": 0.3154242928264097
   },
   "TierOneBMedMean": {
     "fmt": "0.456",
     "note": "Tier 1b (DA-only) medium-resource mean rho across all metrics, uk excluded",
     "source": "recompute:tier1b_check",
-    "value": 0.4564502237612689
+    "value": 0.45645026345623224
   },
   "TierOneTotalSegments": {
     "fmt": "718{,}482",
